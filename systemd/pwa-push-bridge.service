@@ -1,0 +1,22 @@
+[Unit]
+Description=PWA Push Bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pushbridge
+Group=pushbridge
+WorkingDirectory=/opt/pwa-push-bridge
+EnvironmentFile=/etc/pwa-push-bridge/env
+ExecStart=/usr/bin/node /opt/pwa-push-bridge/src/server.mjs
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/pwa-push-bridge
+
+[Install]
+WantedBy=multi-user.target

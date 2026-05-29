@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Push Bridge</title>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">Self-hosted operator channel</p>
+      <h1>Push Bridge</h1>
+      <p class="lede">Pair this installed web app once, then let trusted agents and scripts send phone notifications without Discord, Telegram, or another chat platform.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Pair This Device</h2>
+      <label>
+        Client token
+        <input id="clientToken" type="password" autocomplete="current-password" placeholder="Paste pairing token">
+      </label>
+      <div class="actions">
+        <button id="saveToken" type="button">Save Token</button>
+        <button id="enablePush" type="button">Enable Push</button>
+      </div>
+      <p id="pushStatus" class="status">Waiting for setup.</p>
+      <p id="installHint" class="hint"></p>
+    </section>
+
+    <section id="replyPanel" class="panel" hidden>
+      <h2>Reply To Notification</h2>
+      <p id="replyContext" class="hint"></p>
+      <textarea id="replyMessage" rows="4" placeholder="Type a short response or instruction."></textarea>
+      <button id="sendReply" type="button">Send Reply</button>
+      <p id="replyStatus" class="status"></p>
+    </section>
+  </main>
+  <script src="./app.js" type="module"></script>
+</body>
+</html>
+

@@ -1,0 +1,28 @@
+{
+  "name": "pwa-push-bridge",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Self-hosted Web Push bridge with an installable PWA client.",
+  "license": "MIT",
+  "keywords": [
+    "web-push",
+    "pwa",
+    "notifications",
+    "self-hosted",
+    "agents"
+  ],
+  "scripts": {
+    "start": "node src/server.mjs",
+    "check": "node --check src/server.mjs && node --check scripts/send-test.mjs && node --check scripts/dev-env.mjs && bash -n scripts/agent-notify.sh && bash -n scripts/smoke-local.sh",
+    "dev:env": "node scripts/dev-env.mjs",
+    "generate:vapid": "web-push generate-vapid-keys --json",
+    "smoke:local": "bash scripts/smoke-local.sh",
+    "send:test": "node scripts/send-test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "web-push": "^3.6.7"
+  }
+}
